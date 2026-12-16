@@ -10,7 +10,10 @@
 
 ```
 hello_world/
-├── index.html   # единственная страница
+├── index.html          # единственная страница
+├── Dockerfile          # образ nginx для статики
+├── docker-compose.yml  # запуск контейнера
+├── .dockerignore
 └── README.md
 ```
 
@@ -30,10 +33,34 @@ npx serve .
 
 и откройте http://localhost:8000
 
+### Через Docker
+
+Собрать и запустить:
+
+```bash
+docker compose up -d --build
+```
+
+Или вручную:
+
+```bash
+docker build -t hello-world .
+docker run -d -p 8000:80 --name hello-world hello-world
+```
+
+Страница будет доступна на http://localhost:8000
+
+Остановить:
+
+```bash
+docker compose down
+```
+
 ## Технологии
 
 - HTML5
 - CSS (flexbox-центрирование, градиентный фон)
+- Docker + nginx (алпине-образ)
 
 ## Репозиторий
 
